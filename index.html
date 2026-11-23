@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name | Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name: web development, AI automation, and coursework from Navigating the Field.">
+
+  <!-- Social share preview (update the URL and image once your site is live) -->
+  <meta property="og:title" content="Your Name | Portfolio">
+  <meta property="og:description" content="Web development, AI automation, and the projects behind them.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">Your Name</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#field-notes">Field notes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <svg class="contours" id="contours" aria-hidden="true"></svg>
+
+      <div class="hero-text">
+        <h1>Your<br>Name</h1>
+        <p class="lede">
+          Student, web developer, and AI intern at
+          <a href="https://www.shopinnerchild.com" target="_blank" rel="noopener">Inner Child</a>.
+          I rebuild storefronts and automate the back-office work nobody wants to do by hand.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="assets/resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
+          <a class="button button-quiet" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <h2>About</h2>
+      <div class="about-grid">
+        <div class="prose">
+          <p>
+            I'm a [year] studying [major] at [school]. I like work that sits between
+            building things people see and fixing the systems behind them.
+          </p>
+          <p>
+            Right now I'm interning at Inner Child, where I'm refreshing the website and
+            building automations for back-end processes. I'm looking for [internships /
+            part-time roles / full-time roles] in [field] starting [season, year].
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>City, State</dd></div>
+          <div><dt>Studying</dt><dd>Major, School</dd></div>
+          <div><dt>Graduating</dt><dd>Month Year</dd></div>
+          <div><dt>Tools I use</dt><dd>HTML, CSS, JavaScript, Shopify, Python, AI APIs</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE (newest first) ============ -->
+    <section class="section" id="experience">
+      <h2>Experience</h2>
+      <ol class="route">
+        <li class="stop stop-current">
+          <p class="when">Month Year – Present</p>
+          <h3>Web Dev &amp; AI Intern, Inner Child</h3>
+          <ul>
+            <li>Refreshing the storefront at shopinnerchild.com: [what you changed and why].</li>
+            <li>Built automations for [order handling / inventory / customer emails] that save [X hours a week].</li>
+            <li>[One more result, with a number if you have one.]</li>
+          </ul>
+        </li>
+        <li class="stop">
+          <p class="when">Month Year – Month Year</p>
+          <h3>Role, Organization</h3>
+          <ul>
+            <li>What you did, and what changed because of it.</li>
+            <li>A second accomplishment.</li>
+          </ul>
+        </li>
+        <li class="stop">
+          <p class="when">Month Year – Month Year</p>
+          <h3>Role, Organization</h3>
+          <ul>
+            <li>What you did, and what changed because of it.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <figure class="project-media">
+          <!-- Replace with: <img src="assets/project-1.jpg" alt="Describe the screenshot"> -->
+          <div class="placeholder">Add a screenshot</div>
+        </figure>
+        <div class="project-body">
+          <h3>Inner Child site refresh</h3>
+          <p>
+            The problem, what you built, and the result. Keep it to three or four sentences
+            a recruiter can read in fifteen seconds.
+          </p>
+          <p class="stack">Shopify, Liquid, CSS</p>
+          <p class="links">
+            <a href="https://www.shopinnerchild.com" target="_blank" rel="noopener">Visit the site</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="project">
+        <figure class="project-media">
+          <div class="placeholder">Add a screenshot or diagram</div>
+        </figure>
+        <div class="project-body">
+          <h3>Back-office automation</h3>
+          <p>
+            What process was manual before, what you automated, and how much time or
+            how many errors it saves.
+          </p>
+          <p class="stack">Python, AI API, Zapier</p>
+          <p class="links">
+            <a href="#" target="_blank" rel="noopener">Read the write-up</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="project">
+        <figure class="project-media">
+          <div class="placeholder">Add a screenshot</div>
+        </figure>
+        <div class="project-body">
+          <h3>Project name</h3>
+          <p>A school or personal project. Say what you learned, not just what you made.</p>
+          <p class="stack">Tools used</p>
+          <p class="links">
+            <a href="#" target="_blank" rel="noopener">View code on GitHub</a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ FIELD NOTES (class work) ============ -->
+    <section class="section" id="field-notes">
+      <h2>Field notes</h2>
+      <p class="section-intro">
+        Reflections and assignments from Navigating the Field, my course on
+        [one-line description of the class].
+      </p>
+      <ul class="notes">
+        <li>
+          <a href="#">
+            <span class="note-title">Informational interview with a [role] at [company]</span>
+            <span class="note-date">Oct 2026</span>
+          </a>
+          <p>One sentence on the most useful thing you learned.</p>
+        </li>
+        <li>
+          <a href="#">
+            <span class="note-title">Mapping my career path</span>
+            <span class="note-date">Nov 2026</span>
+          </a>
+          <p>One sentence summary of the assignment.</p>
+        </li>
+        <li>
+          <a href="#">
+            <span class="note-title">Final reflection</span>
+            <span class="note-date">Dec 2026</span>
+          </a>
+          <p>One sentence summary of the assignment.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <h2>Let's talk</h2>
+      <p class="contact-line">
+        The fastest way to reach me is
+        <a href="mailto:you@example.com">you@example.com</a>.
+      </p>
+      <ul class="contact-links">
+        <li><a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/your-handle" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year">2026</span> Your Name. Built by hand and hosted on GitHub Pages.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
