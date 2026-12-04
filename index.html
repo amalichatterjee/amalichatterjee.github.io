@@ -13,14 +13,31 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Noto+Serif:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Ruby gem motif, drawn once and reused -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="gem-fill" cx="38%" cy="32%" r="75%">
+        <stop offset="0" stop-color="#FF5A6E"/>
+        <stop offset="0.45" stop-color="#D4061F"/>
+        <stop offset="1" stop-color="#6E0410"/>
+      </radialGradient>
+    </defs>
+    <symbol id="gem" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="url(#gem-fill)"/>
+      <polygon points="20,7 31,13.5 31,26.5 20,33 9,26.5 9,13.5" fill="none" stroke="#FF8A98" stroke-width="1" opacity="0.75"/>
+      <path d="M20 7 L20 33 M9 13.5 L31 26.5 M31 13.5 L9 26.5" stroke="#8E0614" stroke-width="0.8" opacity="0.7"/>
+      <polygon points="20,13 26,16.5 26,23.5 20,27 14,23.5 14,16.5" fill="#E8192F" stroke="#FFB3BC" stroke-width="0.7"/>
+      <ellipse cx="14.5" cy="12.5" rx="4" ry="2.3" fill="#fff" opacity="0.75" transform="rotate(-30 14.5 12.5)"/>
+    </symbol>
+  </svg>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="#top">Amali Chatterjee</a>
+    <a class="wordmark" href="#top">Amali Chatterjee <span>| Charting my path</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="#about">About</a>
@@ -34,10 +51,9 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <svg class="contours" id="contours" aria-hidden="true"></svg>
-
       <div class="hero-text">
-        <h1>Amali<br>Chatterjee</h1>
+        <p class="kicker">Navigating the Field &middot; Fall 2026</p>
+        <h1>Amali<br><span class="nowrap">Chatterjee <svg class="gem gem-title" aria-hidden="true"><use href="#gem"/></svg></span></h1>
         <p class="lede">
           I'm a systems designer who rebuilds what's failing, from a manual email process
           I automated for my team to circularity in Adidas' supply chain.
@@ -48,11 +64,46 @@
           <a class="button button-quiet" href="https://www.linkedin.com/in/amali-chatterjee-466aaa21a" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
+
+      <!-- Metro map of the path so far -->
+      <svg class="metro" viewBox="0 0 620 470" role="img" aria-label="A metro map of my path: from Orinda through Maven Coco and Parsons to Inner Child, with a projects line through PepsiCo, Redidas and Mira, heading next to sustainability consulting">
+        <g class="metro-lines">
+          <path class="line line-path draw" d="M40 400 H190 L290 300 H400"/>
+          <path class="line line-next draw" d="M400 300 H480 L560 380 H590"/>
+          <path class="line line-projects draw" d="M110 140 H330 L400 210 V300"/>
+        </g>
+        <g class="stations">
+          <circle class="st" cx="40" cy="400" r="8"/>
+          <circle class="st" cx="190" cy="400" r="8"/>
+          <circle class="st interchange" cx="290" cy="300" r="11"/>
+          <circle class="st" cx="110" cy="140" r="8"/>
+          <circle class="st" cx="220" cy="140" r="8"/>
+          <circle class="st" cx="330" cy="140" r="8"/>
+          <circle class="st future" cx="590" cy="380" r="9"/>
+          <circle class="st interchange" cx="400" cy="300" r="13"/>
+          <use href="#gem" x="386" y="286" width="28" height="28"/>
+        </g>
+        <g class="labels">
+          <text x="40" y="432" text-anchor="middle">Orinda, CA</text>
+          <text x="190" y="432" text-anchor="middle">Maven Coco</text>
+          <text x="290" y="276" text-anchor="middle">Parsons</text>
+          <text x="110" y="120" text-anchor="middle">PepsiCo</text>
+          <text x="220" y="120" text-anchor="middle">Redidas</text>
+          <text x="330" y="120" text-anchor="middle">Mira</text>
+          <text x="400" y="342" text-anchor="middle">Inner Child</text>
+          <text class="here" x="400" y="362" text-anchor="middle">You are here</text>
+          <text class="future-label" x="600" y="414" text-anchor="end">Sustainability</text><text class="future-label" x="600" y="434" text-anchor="end">consulting</text><text class="here" x="600" y="454" text-anchor="end">Next stop</text>
+        </g>
+        <g class="legend">
+          <line x1="470" y1="40" x2="496" y2="40" class="line-path"/><text x="504" y="44">Career line</text>
+          <line x1="470" y1="64" x2="496" y2="64" class="line-projects"/><text x="504" y="68">Projects line</text>
+        </g>
+      </svg>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
-      <h2>About</h2>
+      <h2><span class="num">01</span>About</h2>
       <div class="about-grid">
         <div class="prose">
           <p>
@@ -87,7 +138,7 @@
 
     <!-- ============ EXPERIENCE (newest first) ============ -->
     <section class="section" id="experience">
-      <h2>Experience</h2>
+      <h2><span class="num">02</span>Experience</h2>
       <ol class="route">
         <li class="stop stop-current">
           <p class="when">May 2026 – Present &nbsp;|&nbsp; New York, NY</p>
@@ -122,7 +173,7 @@
 
     <!-- ============ PROJECTS ============ -->
     <section class="section" id="projects">
-      <h2>Projects</h2>
+      <h2><span class="num">03</span>Projects</h2>
 
       <article class="project">
         <figure class="project-media">
@@ -182,7 +233,11 @@
 
       <article class="project">
         <figure class="project-media">
-          <img src="assets/inner-child.jpg" alt="Inner Child logo" loading="lazy">
+          <div class="cover">
+            <svg class="gem c1" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c2" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c3" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c4" aria-hidden="true"><use href="#gem"/></svg>
+            <p class="cover-title">Inner Child</p>
+            <p class="cover-sub">Storefront refresh &amp; analytics</p>
+          </div>
         </figure>
         <div class="project-body">
           <p class="project-meta">Inner Child, 2026</p>
@@ -201,7 +256,11 @@
 
       <article class="project">
         <figure class="project-media">
-          <img src="assets/redidas.jpg" alt="Redidas logo: a recycling symbol wrapped around a shoe" loading="lazy">
+          <div class="cover">
+            <svg class="gem c1" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c2" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c3" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c4" aria-hidden="true"><use href="#gem"/></svg>
+            <p class="cover-title">Redidas</p>
+            <p class="cover-sub">&amp; the Couch Classics</p>
+          </div>
         </figure>
         <div class="project-body">
           <p class="project-meta">Design Research I, Parsons, Spring 2025, with Alice and Juliette</p>
@@ -225,7 +284,11 @@
 
       <article class="project">
         <figure class="project-media">
-          <img src="assets/mira.jpg" alt="Mira logo with the tagline design that sees and is seen" loading="lazy">
+          <div class="cover">
+            <svg class="gem c1" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c2" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c3" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c4" aria-hidden="true"><use href="#gem"/></svg>
+            <p class="cover-title">mira</p>
+            <p class="cover-sub">design that sees and is seen</p>
+          </div>
         </figure>
         <div class="project-body">
           <p class="project-meta">Design Research II, Parsons, Fall 2025</p>
@@ -243,9 +306,10 @@
 
       <article class="project">
         <figure class="project-media">
-          <div class="stat-panel">
-            <p class="stat-big">15 weeks</p>
-            <p class="stat-small">From stakeholder interviews to a circular cup system for Manhattan, pitched to PepsiCo&#39;s Head of Sustainability</p>
+          <div class="cover">
+            <svg class="gem c1" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c2" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c3" aria-hidden="true"><use href="#gem"/></svg><svg class="gem c4" aria-hidden="true"><use href="#gem"/></svg>
+            <p class="cover-title">PepsiCo</p>
+            <p class="cover-sub">A circular cup system for Manhattan</p>
           </div>
         </figure>
         <div class="project-body">
@@ -264,7 +328,7 @@
 
     <!-- ============ FIELD NOTES (class work) ============ -->
     <section class="section" id="field-notes">
-      <h2>Field notes</h2>
+      <h2><span class="num">04</span>Field notes</h2>
       <p class="section-intro">
         Charting my path: work from Navigating the Field, Fall 2026, where I focused on
         sustainability consulting.
@@ -375,7 +439,7 @@
 
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
-      <h2>Let's talk</h2>
+      <h2><span class="num">05</span>Let's talk</h2>
       <p class="contact-line">
         I'm graduating in May 2027 and looking for roles in sustainability consulting and
         systems design. Email me at
