@@ -349,3 +349,33 @@ h3 { margin: 0 0 0.5rem; font-size: 1.3rem; font-weight: 700; line-height: 1.25;
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes appear { to { opacity: 1; } }
+
+/* ---------- Portrait ---------- */
+.about-side { display: grid; gap: 1.75rem; }
+.portrait { position: relative; margin: 0; max-width: 280px; }
+.portrait img { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(223, 234, 107, 0.45); }
+.portrait-gem { position: absolute; right: -12px; bottom: -12px; width: 34px; height: 34px; }
+
+/* ---------- Problem / what I did / impact ---------- */
+.pwi { margin: 0.25rem 0 1rem; display: grid; gap: 0.6rem; max-width: 50ch; }
+.pwi div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; align-items: baseline; }
+.pwi dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--yellow); }
+.pwi dd { margin: 0; }
+
+/* ---------- Project images ---------- */
+.shot {
+  display: block; position: relative;
+  padding: 12px; border-radius: 6px;
+  background: var(--blue-deep); border: 1px solid rgba(223, 234, 107, 0.35);
+}
+.shot img { width: 100%; aspect-ratio: 16 / 11; object-fit: contain; background: #fff; border-radius: 3px; }
+.thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.thumbs a { display: block; border-radius: 4px; overflow: hidden; border: 1px solid rgba(223, 234, 107, 0.35); }
+.thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.3s; }
+.thumbs a:hover img, .shot:hover img { transform: scale(1.02); }
+.project-media figcaption { margin-top: 0.6rem; font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: var(--mist); }
+
+@media (max-width: 760px) {
+  .pwi div { grid-template-columns: 1fr; gap: 0.1rem; }
+  .portrait { max-width: 220px; }
+}
