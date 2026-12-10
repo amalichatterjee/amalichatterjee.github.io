@@ -88,7 +88,13 @@ document.querySelectorAll(".metro .draw").forEach((path, i) => {
       <p>You can find us on ${L("https://faire.com/direct/innerchildhome", "Faire")} or sign up for a trade account on our ${L("https://www.shopinnerchild.com/pages/wholesale-application", "website")}. You can also access our catalog ${L("https://heyzine.com/flip-book/ce168928c1.html#page/1", "here")}.</p>
       <p>We'd love to be a part of your store. Please let us know if you have any questions!</p>
       <p>Best,<br>Kristina</p>
-      <img src="assets/inner-child.jpg" alt="Inner Child">`;
+      <div class="sig">
+        <p class="sig-dash">--</p>
+        <img src="assets/inner-child-logo.png" alt="Inner Child" width="200">
+        <p class="sig-name">Kristina</p>
+        <p>${L("https://www.shopinnerchild.com", "Inner Child")}</p>
+        <p class="sig-tag">Design Intervention x Craft Revival<br>Direct from Artisan</p>
+      </div>`;
   }
 
   form.addEventListener("submit", (e) => {
