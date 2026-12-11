@@ -368,20 +368,38 @@ h3 { margin: 0 0 0.5rem; font-size: 1.3rem; font-weight: 700; line-height: 1.25;
 .pwi dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--yellow); }
 .pwi dd { margin: 0; }
 
-/* ---------- Project images ---------- */
-.shot {
-  display: block; position: relative;
+/* ---------- Project image carousel ---------- */
+.carousel {
+  position: relative;
   padding: 12px; border-radius: 6px;
   background: var(--blue-deep); border: 1px solid rgba(223, 234, 107, 0.35);
 }
-.shot img { width: 100%; aspect-ratio: 16 / 11; object-fit: contain; background: #fff; border-radius: 3px; }
-.thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.thumbs a { display: block; border-radius: 4px; overflow: hidden; border: 1px solid rgba(223, 234, 107, 0.35); }
-.thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.3s; }
-.thumbs a:hover img, .shot:hover img { transform: scale(1.02); }
-.project-media figcaption { margin-top: 0.6rem; font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: var(--mist); }
+.car-track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  border-radius: 3px; scrollbar-width: none; background: #fff;
+}
+.car-track::-webkit-scrollbar { display: none; }
+.car-track:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.car-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+.car-slide a { display: block; }
+.car-slide img { width: 100%; aspect-ratio: 16 / 11; object-fit: contain; background: #fff; }
+.car-wide .car-slide img { aspect-ratio: 16 / 9; object-fit: cover; }
+.car-slide figcaption { display: none; }
+.car-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 0.25rem 0.1rem; }
+.car-cap { margin: 0; font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--cream); }
+.car-nav { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.car-count { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--mist); min-width: 2.6rem; text-align: center; }
+.car-btn {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  font: inherit; font-size: 1.1rem; font-weight: 700; line-height: 1; cursor: pointer;
+  background: transparent; color: var(--yellow); border: 1.5px solid var(--yellow);
+  transition: background 0.15s, color 0.15s;
+}
+.car-btn:hover { background: var(--yellow); color: var(--blue-ink); }
+.car-btn:disabled { opacity: 0.35; cursor: default; background: transparent; color: var(--yellow); }
 
 @media (max-width: 760px) {
   .pwi div { grid-template-columns: 1fr; gap: 0.1rem; }
   .portrait { max-width: 220px; }
 }
+.car-nav[hidden] { display: none; }

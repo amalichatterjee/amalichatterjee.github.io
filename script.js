@@ -163,3 +163,42 @@ document.querySelectorAll(".metro .draw").forEach((path, i) => {
   modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
   modal.addEventListener("close", () => { iframe.src = "about:blank"; });
 })();
+
+// ---------- Image carousels ----------
+document.querySelectorAll(".carousel").forEach((car) => {
+  const track = car.querySelector(".car-track");
+  const slides = [...car.querySelectorAll(".car-slide")];
+  const cap = car.querySelector(".car-cap");
+  const count = car.querySelector(".car-count");
+  const [prev, next] = car.querySelectorAll(".car-btn");
+  let index = 0;
+
+  function show(i) {
+    index = i;
+    cap.textContent = slides[i].querySelector("figcaption")?.textContent || "";
+    count.textContent = `${i + 1} / ${slides.length}`;
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: "smooth" });
+    show(i);
+  }
+
+  prev.addEventListener("click", () => go(index - 1));
+  next.addEventListener("click", () => go(index + 1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
+  });
+  // Keep the caption and counter in step with swipes and trackpad scrolls
+  let t;
+  track.addEventListener("scroll", () => {
+    clearTimeout(t);
+    t = setTimeout(() => show(Math.round(track.scrollLeft / track.clientWidth)), 80);
+  });
+
+  if (slides.length < 2) car.querySelector(".car-nav").hidden = true;
+  show(0);
+});
